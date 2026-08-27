@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotify - Web Player</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Ícones do FontAwesome para os botões do player -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="nav-logo">
+        <i class="fa-brands fa-spotify"></i>
+        <span>Spotify</span>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="#" class="active"><i class="fa-solid fa-house"></i> Início</a>
+        <a href="#"><i class="fa-solid fa-magnifying-glass"></i> Buscar</a>
+      </nav>
+
+      <div class="library">
+        <div class="library-header">
+          <i class="fa-solid fa-book"></i>
+          <span>Sua Biblioteca</span>
+          <i class="fa-solid fa-plus add-btn"></i>
+        </div>
+        <div class="library-box">
+          <p class="title">Crie sua primeira playlist</p>
+          <p class="subtitle">É fácil, vamos te ajudar.</p>
+          <button class="btn-light">Criar playlist</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="arrows">
+          <i class="fa-solid fa-chevron-left"></i>
+          <i class="fa-solid fa-chevron-right"></i>
+        </div>
+        <div class="user-menu">
+          <button class="btn-subscribe">Inscreva-se</button>
+          <button class="btn-login">Entrar</button>
+        </div>
+      </header>
+
+      <section class="content-section">
+        <h2>Playlists do Spotify</h2>
+        <div class="card-grid">
+          
+          <div class="card" onclick="playSong('LO-FI Beats', 'Lofi Girl', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3')">
+            <div class="card-img">
+              <img src="https://picsum.photos/200?random=1" alt="Capa">
+              <button class="play-btn-card"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h4>LO-FI Beats</h4>
+            <p>Batidas relaxantes para focar e estudar.</p>
+          </div>
+
+          <div class="card" onclick="playSong('Top Brasil', 'Vários Artistas', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3')">
+            <div class="card-img">
+              <img src="https://picsum.photos/200?random=2" alt="Capa">
+              <button class="play-btn-card"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h4>Top Brasil</h4>
+            <p>As mais tocadas no momento.</p>
+          </div>
+
+          <div class="card" onclick="playSong('Rock Classics', 'Legiões do Rock', 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3')">
+            <div class="card-img">
+              <img src="https://picsum.photos/200?random=3" alt="Capa">
+              <button class="play-btn-card"><i class="fa-solid fa-play"></i></button>
+            </div>
+            <h4>Rock Classics</h4>
+            <p>Os maiores sucessos de todos os tempos.</p>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Player de Áudio Inferior -->
+  <footer class="player">
+    <div class="song-info">
+      <img id="current-cover" src="https://picsum.photos/200?random=1" alt="Capa da música">
+      <div>
+        <h5 id="song-title">Selecione uma música</h5>
+        <p id="song-artist">Spotify Clone</p>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <div class="control-btns">
+        <button><i class="fa-solid fa-shuffle"></i></button>
+        <button><i class="fa-solid fa-backward-step"></i></button>
+        <button id="main-play-btn" class="play-circle"><i class="fa-solid fa-play"></i></button>
+        <button><i class="fa-solid fa-forward-step"></i></button>
+        <button><i class="fa-solid fa-repeat"></i></button>
+      </div>
+      <div class="progress-container">
+        <span id="current-time">0:00</span>
+        <input type="range" id="progress-bar" value="0" min="0" max="100">
+        <span id="duration-time">0:00</span>
+      </div>
+    </div>
+
+    <div class="volume-controls">
+      <i class="fa-solid fa-volume-high"></i>
+      <input type="range" id="volume-bar" value="100" min="0" max="100">
+    </div>
+  </footer>
+
+  <!-- Elemento de áudio invisível controlando o som -->
+  <audio id="audio-player"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
